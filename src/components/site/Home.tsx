@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Sparkles } from "lucide-react";
 import { journeys, problems, beforeAfter, services, industries, products, work, method, insights } from "@/data/site";
@@ -10,19 +10,17 @@ import { Navigator } from "./Navigator";
 const stages = ["Discover", "Explore", "Imagine", "Believe", "Transform"];
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [t, setT] = useState({ x: 0, y: 0 });
   return (
     <section className="relative overflow-hidden bg-atmos">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-24 pt-16 lg:grid-cols-[1.15fr_1fr] lg:pt-24">
-        <div>
+      <div className="mx-auto max-w-7xl px-5 pb-24 pt-16 lg:pt-28">
+        <div className="max-w-4xl">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]">
               <span className="rounded-full bg-secondary px-3 py-1.5 text-primary">Digital Business Transformation</span>
               <span className="text-muted-foreground">Est. for what's next</span>
             </div>
           </Reveal>
-          <Reveal delay={80}><h1 className="mt-8 text-5xl font-semibold leading-[0.98] md:text-7xl">We turn business into <span className="text-sky-gradient">an art.</span></h1></Reveal>
+          <Reveal delay={80}><h1 className="mt-8 text-5xl font-semibold leading-[0.98] md:text-8xl">We turn business into <span className="text-sky-gradient">an art.</span></h1></Reveal>
           <Reveal delay={160}><p className="mt-6 font-display text-xl font-medium md:text-2xl">Where business thinking meets intelligent technology.</p></Reveal>
           <Reveal delay={220}><p className="mt-4 max-w-xl text-lg text-muted-foreground">We help ambitious organizations rethink operations, build intelligent digital products, and create systems that make business work better.</p></Reveal>
           <Reveal delay={280}>
@@ -33,11 +31,6 @@ export function Hero() {
             <p className="mt-8 text-sm font-medium text-muted-foreground">Strategy · Design · Engineering · AI · Growth</p>
           </Reveal>
         </div>
-        <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[520px]"
-          onMouseMove={(e) => { const r = ref.current?.getBoundingClientRect(); if (r) setT({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 }); }}
-          onMouseLeave={() => setT({ x: 0, y: 0 })}>
-          <HeroVisual x={t.x} y={t.y} />
-        </div>
       </div>
       <div className="mx-auto max-w-7xl px-5 pb-10">
         <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground" aria-label="Your journey">
@@ -45,31 +38,6 @@ export function Hero() {
         </ol>
       </div>
     </section>
-  );
-}
-
-function HeroVisual({ x, y }: { x: number; y: number }) {
-  const nodes = [[12, 22], [86, 16], [94, 62], [70, 92], [16, 80], [4, 50], [50, 4]] as const;
-  return (
-    <div className="absolute inset-0">
-      <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true" style={{ transform: `translate(${x * -14}px, ${y * -14}px)`, transition: "transform .4s ease-out" }}>
-        {nodes.map(([a, b], i) => <line key={i} x1="50" y1="50" x2={a} y2={b} stroke="var(--primary)" strokeOpacity=".25" strokeWidth=".3" strokeDasharray="1 1" />)}
-        {nodes.map(([a, b], i) => <circle key={`c${i}`} cx={a} cy={b} r={i % 2 ? 2.2 : 1.4} fill="var(--primary)" fillOpacity={i % 2 ? 0.9 : 0.5} />)}
-        <circle cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" strokeOpacity=".12" strokeWidth=".3" />
-        <circle cx="50" cy="50" r="28" fill="none" stroke="var(--primary)" strokeOpacity=".18" strokeWidth=".3" />
-      </svg>
-      <div className="absolute inset-[22%] animate-float" style={{ transform: `translate(${x * 24}px, ${y * 24}px) rotate(${x * 6}deg)`, transition: "transform .3s ease-out" }}>
-        <div className="absolute inset-0 rotate-12 rounded-[2.5rem] bg-sky-gradient opacity-30 blur-2xl" />
-        <div className="relative grid h-full w-full place-items-center rounded-[2.5rem] border border-card/60 bg-card/50 shadow-soft backdrop-blur-xl">
-          <BAMark className="h-1/2 w-1/2 drop-shadow-xl" />
-        </div>
-      </div>
-      {[["Automation", "left-0 top-[30%]"], ["AI insights", "right-0 top-[20%]"], ["Connected ERP", "bottom-[8%] left-[20%]"]].map(([t, c]) => (
-        <div key={t} className={`absolute ${c} rounded-full border border-border bg-card/90 px-4 py-2 text-xs font-semibold shadow-soft backdrop-blur`} style={{ transform: `translate(${x * 30}px, ${y * 30}px)`, transition: "transform .5s ease-out" }}>
-          <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />{t}
-        </div>
-      ))}
-    </div>
   );
 }
 
