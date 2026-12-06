@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Hero, JourneySection, ProblemExplorer, Vision, Capabilities, Industries, Products, SelectedWork, Method, Experience, Ecosystem, Insights, NavigatorSection, FinalCTA } from "@/components/site/Home";
+import { meta } from "@/components/site/PageHero";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => meta("Business Artist — We turn business into an art", "Digital business transformation: strategy, design, software, AI, automation and growth for ambitious organizations."),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero /><JourneySection /><ProblemExplorer /><Vision /><Capabilities /><Industries /><Products /><SelectedWork /><Method /><Experience /><Ecosystem /><Insights /><NavigatorSection /><FinalCTA />
+    </>
   );
 }

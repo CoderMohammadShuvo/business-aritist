@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site content lives in src/data/site.ts; sections in src/components/site/. Why: one place to edit copy until a CMS is added.
+- Visitor journey choice is kept in sessionStorage via JourneyProvider. Why: personalization without accounts.
