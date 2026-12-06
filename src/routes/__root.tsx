@@ -15,6 +15,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { JourneyProvider } from "@/components/site/journey";
+import { ScrollProgress } from "@/components/site/Motion";
+import { MotionConfig } from "framer-motion";
 
 function NotFoundComponent() {
   return (
@@ -130,11 +132,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <MotionConfig reducedMotion="user">
       <JourneyProvider>
+        <ScrollProgress />
         <Header />
         <main><Outlet /></main>
         <Footer />
       </JourneyProvider>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }

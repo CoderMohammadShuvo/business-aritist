@@ -1,21 +1,17 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e?.isIntersecting) { el.classList.add("in"); io.disconnect(); }
-    }, { threshold: 0.12 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return <div ref={ref} className={`reveal ${className}`} style={{ animationDelay: `${delay}ms` }}>{children}</div>;
+  return (
+    <motion.div className={className} initial={{ opacity: 0, y: 32, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.8, delay: delay / 1000, ease: [0.2, 0.7, 0.2, 1] }}>
+      {children}
+    </motion.div>
+  );
 }
 export function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
     <Reveal className="max-w-3xl">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">{eyebrow}</p>
+      <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary"><span className="h-px w-8 bg-primary" />{eyebrow}</p>
       <h2 className="text-4xl font-semibold leading-[1.05] md:text-5xl">{title}</h2>
       {text && <p className="mt-5 text-lg text-muted-foreground">{text}</p>}
     </Reveal>

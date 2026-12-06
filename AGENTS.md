@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Site content lives in src/data/site.ts; sections in src/components/site/. Why: one place to edit copy until a CMS is added.
 - Visitor journey choice is kept in sessionStorage via JourneyProvider. Why: personalization without accounts.
+- Animation uses framer-motion inside MotionConfig reducedMotion="user" in __root. Why: one motion system that respects reduced-motion.

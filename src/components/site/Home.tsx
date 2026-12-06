@@ -6,13 +6,17 @@ import { useJourney } from "./journey";
 import { Reveal, SectionHead } from "./Reveal";
 import { BAMark } from "./Logo";
 import { Navigator } from "./Navigator";
+import { AnimatedHeadline, HeroBackdrop, Marquee } from "./Motion";
+import { motion } from "framer-motion";
 
 const stages = ["Discover", "Explore", "Imagine", "Believe", "Transform"];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-atmos">
-      <div className="mx-auto max-w-7xl px-5 pb-24 pt-16 lg:pt-28">
+    <>
+    <section className="relative min-h-[88vh] overflow-hidden bg-atmos">
+      <HeroBackdrop />
+      <div className="relative mx-auto max-w-7xl px-5 pb-24 pt-16 lg:pt-28">
         <div className="max-w-4xl">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]">
@@ -20,7 +24,7 @@ export function Hero() {
               <span className="text-muted-foreground">Est. for what's next</span>
             </div>
           </Reveal>
-          <Reveal delay={80}><h1 className="mt-8 text-5xl font-semibold leading-[0.98] md:text-8xl">We turn business into <span className="text-sky-gradient">an art.</span></h1></Reveal>
+          <AnimatedHeadline words={["We", "turn", "business", "into"]} accent={["an", "art."]} />
           <Reveal delay={160}><p className="mt-6 font-display text-xl font-medium md:text-2xl">Where business thinking meets intelligent technology.</p></Reveal>
           <Reveal delay={220}><p className="mt-4 max-w-xl text-lg text-muted-foreground">We help ambitious organizations rethink operations, build intelligent digital products, and create systems that make business work better.</p></Reveal>
           <Reveal delay={280}>
@@ -32,12 +36,14 @@ export function Hero() {
           </Reveal>
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-5 pb-10">
+      <div className="relative mx-auto max-w-7xl px-5 pb-10">
         <ol className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground" aria-label="Your journey">
           {stages.map((s, i) => (<li key={s} className="flex items-center gap-2"><span className={`grid h-6 w-6 place-items-center rounded-full ${i === 0 ? "bg-primary text-primary-foreground" : "border border-border"}`}>{i + 1}</span>{s}{i < stages.length - 1 && <span className="mx-1 h-px w-6 bg-border" />}</li>))}
         </ol>
       </div>
     </section>
+    <Marquee />
+    </>
   );
 }
 
@@ -50,7 +56,7 @@ export function JourneySection() {
         <SectionHead eyebrow="01 · Discover" title="Every business has a different story. What's yours?" text="Choose what fits you best. The rest of the page adapts to your journey." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {journeys.map((j, i) => (
-            <Reveal key={j.id} delay={i * 50}>
+            <Reveal key={j.id} delay={i * 60}>
               <button onClick={() => setJourney(j.id)} aria-pressed={journey === j.id}
                 className={`group h-full w-full rounded-3xl border p-7 text-left transition-all hover:-translate-y-1 ${journey === j.id ? "border-primary bg-primary text-primary-foreground shadow-soft" : "border-border bg-card hover:border-primary/50 hover:shadow-soft"}`}>
                 <span className={`text-xs font-semibold uppercase tracking-[0.18em] ${journey === j.id ? "opacity-80" : "text-primary"}`}>{j.tag}</span>
@@ -93,7 +99,7 @@ export function ProblemExplorer() {
               </button>
             ))}
           </div>
-          <div key={p.id} role="tabpanel" className="reveal in rounded-3xl bg-card p-8 shadow-soft md:p-10">
+          <motion.div key={p.id} role="tabpanel" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="rounded-3xl bg-card p-8 shadow-soft md:p-10">
             <h3 className="text-3xl font-semibold">{p.title}</h3>
             <dl className="mt-8 grid gap-6">
               {[["What it looks like", p.looks], ["Why it matters", p.impact], ["How we approach it", p.approach]].map(([k, v]) => (
@@ -102,7 +108,7 @@ export function ProblemExplorer() {
               <div className="rounded-2xl bg-secondary p-5"><dt className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Possible transformation</dt><dd className="mt-2 font-display text-lg font-semibold">{p.solution}</dd></div>
             </dl>
             <Link to="/services" className="mt-8 inline-flex items-center gap-2 font-semibold text-primary">Explore the solution <ArrowRight className="h-4 w-4" /></Link>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -175,7 +181,7 @@ export function Industries() {
               className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${i.id === id ? "bg-primary text-primary-foreground" : "bg-secondary hover:bg-accent"}`}>{i.title}</button>
           ))}
         </div>
-        <div key={ind.id} className="reveal in mt-8 grid gap-8 rounded-3xl bg-atmos border border-border p-8 md:grid-cols-2 md:p-12">
+        <motion.div key={ind.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="mt-8 grid gap-8 rounded-3xl bg-atmos border border-border p-8 md:grid-cols-2 md:p-12">
           <div>
             <h3 className="text-3xl font-semibold md:text-4xl">{ind.title}</h3>
             <p className="mt-4 text-lg text-muted-foreground">{ind.text}</p>
@@ -186,7 +192,7 @@ export function Industries() {
               <div key={c} className="flex items-center gap-4 rounded-2xl bg-card p-5 shadow-soft"><span className="font-display text-2xl font-semibold text-primary">0{n + 1}</span><span className="font-medium">{c}</span></div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -264,11 +270,11 @@ export function Method() {
             </button>
           ))}
         </div>
-        <div key={m.title} role="tabpanel" className="reveal in mt-6 grid gap-6 rounded-3xl border border-ocean-foreground/15 p-8 md:grid-cols-2">
+        <motion.div key={m.title} role="tabpanel" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="mt-6 grid gap-6 rounded-3xl border border-ocean-foreground/15 p-8 md:grid-cols-2">
           <p className="text-2xl font-display">{m.text}</p>
           <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-glow">Deliverables</p>
             <ul className="mt-3 grid gap-2">{m.deliverables.map((d) => <li key={d} className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-primary-glow" />{d}</li>)}</ul></div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
