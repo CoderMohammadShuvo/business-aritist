@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -91,7 +91,8 @@ export function Marquee() {
 export function ChapterBand({ words, reverse = false }: { words: string[]; reverse?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const x = useTransform(scrollYProgress, [0, 1], reverse ? ["-30%", "5%"] : ["5%", "-30%"]);
+  const still = useReducedMotion();
+  const x = useTransform(scrollYProgress, [0, 1], still ? ["0%", "0%"] : reverse ? ["-30%", "5%"] : ["5%", "-30%"]);
   return (
     <div ref={ref} aria-hidden="true" className="overflow-hidden py-10">
       <motion.div style={{ x }} className="flex w-max gap-10 whitespace-nowrap font-display text-7xl font-bold uppercase leading-none md:text-[10rem]">
@@ -108,7 +109,8 @@ export function ChapterBand({ words, reverse = false }: { words: string[]; rever
 export function ScrollGrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.82, 1]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [0.3, 1]);
+  const still = useReducedMotion();
+  const scale = useTransform(scrollYProgress, [0, 1], [still ? 1 : 0.82, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [still ? 1 : 0.3, 1]);
   return <motion.div ref={ref} style={{ scale, opacity }} className={className}>{children}</motion.div>;
 }
