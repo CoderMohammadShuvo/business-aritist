@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 // three.js needs literal colours; these match the brand palette tokens in styles.css.
-const SKY = "#C9432B", ICE = "#D9F0FF", GLOW = "#38A6FF", OCEAN = "#241310";
+const SKY = "#3F7994", ICE = "#D1EEEA", GLOW = "#79BBC3", OCEAN = "#2A5674";
 
 function fibonacciSphere(n: number, r: number) {
   const pts: THREE.Vector3[] = [];
