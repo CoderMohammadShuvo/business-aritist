@@ -6,7 +6,7 @@ import { useJourney } from "./journey";
 import { Reveal, SectionHead } from "./Reveal";
 import { BAMark } from "./Logo";
 import { Navigator } from "./Navigator";
-import { AnimatedHeadline, HeroBackdrop, Marquee } from "./Motion";
+import { AnimatedHeadline, HeroBackdrop, Marquee, ScrollGrow } from "./Motion";
 import { motion } from "framer-motion";
 
 const stages = ["Discover", "Explore", "Imagine", "Believe", "Transform"];
@@ -154,13 +154,16 @@ export function Capabilities() {
           <p className="mt-5 text-lg opacity-75">Six capabilities, one transformation partner.</p>
         </Reveal>
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-ocean-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <Link key={s.n} to="/services" className="group bg-ocean p-8 transition-colors hover:bg-primary">
+          {services.map((s, idx) => (
+            <motion.div key={s.n} className="bg-ocean" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, delay: idx * 0.08, ease: [0.2, 0.7, 0.2, 1] }}>
+            <Link to="/services" className="group block h-full bg-ocean p-8 transition-colors hover:bg-primary">
               <span className="font-display text-sm text-primary-glow group-hover:text-primary-foreground">{s.n}</span>
               <h3 className="mt-10 text-2xl font-semibold">{s.title}</h3>
               <p className="mt-3 opacity-75">{s.text}</p>
               <ArrowUpRight className="mt-6 h-5 w-5 opacity-60 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Link>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -237,8 +240,8 @@ export function SelectedWork() {
           <Link to="/work" className="inline-flex items-center gap-2 font-semibold text-primary">View all work <ArrowUpRight className="h-4 w-4" /></Link>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {work.slice(0, 3).map((w) => (
-            <Reveal key={w.title}><div className="h-full rounded-3xl border border-border p-7 transition-shadow hover:shadow-soft">
+          {work.slice(0, 3).map((w, idx) => (
+            <Reveal key={w.title} delay={idx * 120}><div className="h-full rounded-3xl border border-border p-7 transition-shadow hover:shadow-soft">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">{w.kind}</span>
               <h3 className="mt-5 text-xl font-semibold">{w.title}</h3>
               <p className="mt-3 text-muted-foreground">{w.text}</p>
@@ -349,12 +352,14 @@ export function NavigatorSection() {
 export function FinalCTA() {
   return (
     <section className="px-5 py-24">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-sky-gradient px-8 py-20 text-center text-primary-foreground md:py-28">
+      <ScrollGrow className="mx-auto max-w-7xl">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-sky-gradient px-8 py-20 text-center text-primary-foreground md:py-28">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-85">05 · Transform</p>
         <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold md:text-6xl">Let's make your business work better.</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg opacity-90">Every transformation begins with a conversation.</p>
         <Link to="/contact" className="mt-10 inline-flex items-center gap-2 rounded-full bg-card px-8 py-4 font-semibold text-primary shadow-soft hover:-translate-y-0.5 transition-transform">Start a conversation <ArrowUpRight className="h-4 w-4" /></Link>
       </div>
+      </ScrollGrow>
     </section>
   );
 }

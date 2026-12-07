@@ -1,3 +1,4 @@
+import { useRef, type ReactNode } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 export function ScrollProgress() {
@@ -84,4 +85,30 @@ export function Marquee() {
       </motion.div>
     </div>
   );
+}
+
+/** Giant outlined words that slide sideways as you scroll — chapter dividers between homepage sections. */
+export function ChapterBand({ words, reverse = false }: { words: string[]; reverse?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const x = useTransform(scrollYProgress, [0, 1], reverse ? ["-30%", "5%"] : ["5%", "-30%"]);
+  return (
+    <div ref={ref} aria-hidden="true" className="overflow-hidden py-10">
+      <motion.div style={{ x }} className="flex w-max gap-10 whitespace-nowrap font-display text-7xl font-bold uppercase leading-none md:text-[10rem]">
+        {[...words, ...words].map((w, i) => (
+          <span key={i} className={i % 2 ? "text-sky-gradient" : "text-transparent"}
+            style={i % 2 ? undefined : { WebkitTextStroke: "1.5px var(--primary)" }}>{w}</span>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
+/** Grows from a smaller rounded card to full size as it scrolls into view. */
+export function ScrollGrow({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.82, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [0.3, 1]);
+  return <motion.div ref={ref} style={{ scale, opacity }} className={className}>{children}</motion.div>;
 }

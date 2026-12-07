@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero, JourneySection, ProblemExplorer, Vision, Capabilities, Industries, Products, SelectedWork, Method, Experience, Ecosystem, Insights, NavigatorSection, FinalCTA } from "@/components/site/Home";
 import { ScrollStory } from "@/components/site/ScrollStory";
+import { ChapterBand } from "@/components/site/Motion";
 import { meta } from "@/components/site/PageHero";
 
 export const Route = createFileRoute("/")({
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <Hero /><ScrollStory /><JourneySection /><ProblemExplorer /><Vision /><Capabilities /><Industries /><Products /><SelectedWork /><Method /><Experience /><Ecosystem /><Insights /><NavigatorSection /><FinalCTA />
+      <Hero /><ScrollStory /><JourneySection /><ProblemExplorer /><Vision /><ChapterBand words={["Strategy", "Design", "Software", "AI"]} /><Capabilities /><Industries /><Products /><ChapterBand words={["Execution", "Proof", "Results"]} reverse /><SelectedWork /><Method /><Experience /><Ecosystem /><Insights /><ChapterBand words={["Your", "next", "move"]} /><NavigatorSection /><FinalCTA />
     </>
   );
 }
