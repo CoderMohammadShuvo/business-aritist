@@ -58,7 +58,7 @@ function CinematicRoad() {
   const ref = useRef<HTMLElement>(null);
   const path = useRef<SVGPathElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const p = useSpring(scrollYProgress, { stiffness: 50, damping: 24, mass: 0.9 });
   const [len, setLen] = useState(0);
   const [pts, setPts] = useState<{ x: number; y: number }[]>([]);
   const [active, setActive] = useState(0);
@@ -110,20 +110,27 @@ function CinematicRoad() {
               return (
                 <g key={i}>
                   <motion.circle cx={q.x} cy={q.y} r="16" initial={false} animate={{ r: i === active ? 22 : 16 }} fill={on ? "var(--primary)" : "var(--card)"} stroke={on ? "var(--primary-glow)" : "var(--border)"} strokeWidth="4" />
-                  <text x={q.x} y={q.y - 34} textAnchor="middle" fontSize="18" fontWeight="600" fontFamily="Space Grotesk" fill={on ? "var(--foreground)" : "var(--muted-foreground)"}>{roadStops[i]?.title}</text>
+                  <text x={q.x} y={q.y - 34} textAnchor="middle" fontSize="18" fontWeight="600" fontFamily="Syne" fill={on ? "var(--foreground)" : "var(--muted-foreground)"}>{roadStops[i]?.title}</text>
                 </g>
               );
             })}
             <Car gRef={car} transform="translate(60 470)" />
           </svg>
-          <div className="absolute bottom-10 left-5 w-[min(420px,calc(100%-2.5rem))]">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 sm:px-6">
             <AnimatePresence mode="wait">
               {stop && (
-                <motion.div key={stop.title} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.4 }}
-                  className="glass rounded-3xl p-6 shadow-soft" aria-live="polite">
-                  <span className="font-display text-sm font-semibold text-primary">Stop 0{active + 1}</span>
-                  <h3 className="mt-1 text-3xl font-semibold">{stop.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{stop.text}</p>
+                <motion.div
+                  key={stop.title}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -16, scale: 0.97 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="pointer-events-auto w-full max-w-[min(36rem,100%)] rounded-[2rem] border border-card/80 bg-card/65 p-6 text-center shadow-soft backdrop-blur-2xl sm:p-9 md:p-10"
+                  aria-live="polite"
+                >
+                  <span className="inline-block font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary sm:text-sm">Stop 0{active + 1}</span>
+                  <h3 className="mt-2 text-3xl font-semibold leading-[1.08] sm:text-4xl md:text-[2.65rem]">{stop.title}</h3>
+                  <p className="mt-3 text-base text-muted-foreground sm:text-lg">{stop.text}</p>
                 </motion.div>
               )}
             </AnimatePresence>

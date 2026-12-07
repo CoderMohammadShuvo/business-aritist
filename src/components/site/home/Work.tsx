@@ -13,7 +13,7 @@ export function Art({ i, dark }: { i: number; dark: boolean }) {
       {Array.from({ length: 7 }, (_, k) => (
         <motion.path key={k} d={`M0 ${100 - k * 9} C 80 ${20 + ((i * 17 + k * 11) % 70)}, 180 ${110 - ((i * 13 + k * 7) % 80)}, 300 ${15 + k * 8}`}
           fill="none" stroke={stroke} strokeOpacity={0.15 + k * 0.1} strokeWidth="1.4"
-          initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, delay: k * 0.08 }} />
+          initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, delay: k * 0.1, ease: [0.22, 1, 0.36, 1] }} />
       ))}
       <circle cx={60 + ((i * 47) % 180)} cy={40 + ((i * 29) % 50)} r="6" fill={stroke} />
     </svg>
@@ -36,7 +36,7 @@ export function Work() {
           {work.map((w, i) => {
             const dark = i % 3 === 1;
             return (
-              <motion.div key={w.title} className={spans[i] ?? "lg:col-span-6"} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.8, delay: (i % 2) * 0.1 }}>
+              <motion.div key={w.title} className={spans[i] ?? "lg:col-span-6"} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.15, delay: (i % 2) * 0.14, ease: [0.22, 1, 0.36, 1] }}>
                 <Tilt className="h-full">
                   <Link to="/work" className={`group flex h-full flex-col justify-between gap-6 rounded-[2rem] p-8 transition-shadow hover:shadow-soft md:p-10 ${dark ? "bg-navy-gradient text-navy-foreground" : "border border-border bg-card"}`}>
                     <div className="flex items-center justify-between gap-4">

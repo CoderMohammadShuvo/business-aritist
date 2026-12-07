@@ -10,8 +10,8 @@ export function Cursor() {
   const [hover, setHover] = useState(false);
   const [down, setDown] = useState(false);
   const x = useMotionValue(-100), y = useMotionValue(-100);
-  const rx = useSpring(x, { stiffness: 350, damping: 30, mass: 0.6 });
-  const ry = useSpring(y, { stiffness: 350, damping: 30, mass: 0.6 });
+  const rx = useSpring(x, { stiffness: 180, damping: 28, mass: 0.7 });
+  const ry = useSpring(y, { stiffness: 180, damping: 28, mass: 0.7 });
 
   useEffect(() => {
     if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
@@ -44,7 +44,7 @@ export function Cursor() {
       <motion.div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[100] rounded-full border border-primary mix-blend-multiply"
         style={{ x: rx, y: ry, translateX: "-50%", translateY: "-50%" }}
         animate={{ width: size, height: size, scale: down ? 0.8 : 1, backgroundColor: hover ? "color-mix(in oklab, var(--primary) 18%, transparent)" : "color-mix(in oklab, var(--primary) 0%, transparent)" }}
-        transition={{ type: "spring", stiffness: 300, damping: 25 }} />
+        transition={{ type: "spring", stiffness: 170, damping: 26 }} />
     </>
   );
 }

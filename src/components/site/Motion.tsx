@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const scaleX = useSpring(scrollYProgress, { stiffness: 70, damping: 28, mass: 0.8 });
   return <motion.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-sky-gradient" style={{ scaleX }} />;
 }
 

@@ -33,11 +33,11 @@ export function Title({ text, className = "", accent = [] }: { text: string; cla
   const words = text.split(" ");
   return (
     <motion.h2 className={`font-semibold leading-[0.98] ${className}`} aria-label={text}
-      initial="hide" whileInView="show" viewport={{ once: true, amount: 0.4 }} transition={{ staggerChildren: 0.05 }}>
+      initial="hide" whileInView="show" viewport={{ once: true, amount: 0.4 }} transition={{ staggerChildren: 0.075 }}>
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span className={`inline-block ${accent.includes(w) ? "text-sky-gradient" : ""}`}
-            variants={{ hide: { y: "105%" }, show: { y: 0 } }} transition={{ duration: 0.8, ease: [0.2, 0.7, 0.2, 1] }}>
+            variants={{ hide: { y: "105%" }, show: { y: 0 } }} transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}>
             {w}&nbsp;
           </motion.span>
         </span>
@@ -50,8 +50,8 @@ export function Title({ text, className = "", accent = [] }: { text: string; cla
 export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const x = useSpring(0, { stiffness: 200, damping: 15 });
-  const y = useSpring(0, { stiffness: 200, damping: 15 });
+  const x = useSpring(0, { stiffness: 120, damping: 22 });
+  const y = useSpring(0, { stiffness: 120, damping: 22 });
   const move = (e: RPointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse" || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
@@ -66,8 +66,8 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
 export function Tilt({ children, className = "" }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion();
   const px = useMotionValue(0.5), py = useMotionValue(0.5);
-  const rx = useSpring(useTransform(py, [0, 1], [7, -7]), { stiffness: 150, damping: 18 });
-  const ry = useSpring(useTransform(px, [0, 1], [-9, 9]), { stiffness: 150, damping: 18 });
+  const rx = useSpring(useTransform(py, [0, 1], [7, -7]), { stiffness: 95, damping: 22 });
+  const ry = useSpring(useTransform(px, [0, 1], [-9, 9]), { stiffness: 95, damping: 22 });
   const move = (e: RPointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();

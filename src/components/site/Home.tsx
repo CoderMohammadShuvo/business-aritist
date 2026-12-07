@@ -74,7 +74,7 @@ export function Method() {
             </button>
           ))}
         </div>
-        <motion.div key={m.title} role="tabpanel" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="mt-6 grid gap-6 rounded-3xl border border-ocean-foreground/15 p-8 md:grid-cols-2">
+        <motion.div key={m.title} role="tabpanel" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }} className="mt-6 grid gap-6 rounded-3xl border border-ocean-foreground/15 p-8 md:grid-cols-2">
           <p className="text-2xl font-display">{m.text}</p>
           <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-glow">Deliverables</p>
             <ul className="mt-3 grid gap-2">{m.deliverables.map((d) => <li key={d} className="flex items-center gap-3"><Sparkles className="h-4 w-4 text-primary-glow" />{d}</li>)}</ul></div>

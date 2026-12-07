@@ -15,7 +15,7 @@ export function PageHero({ eyebrow, title, text, accent = [], index, children }:
         {[100, 78, 56].map((s, i) => (
           <motion.span key={s} className="absolute left-1/2 top-1/2 rounded-full border border-primary/30"
             style={{ width: `${s}%`, height: `${s}%`, x: "-50%", y: "-50%" }}
-            animate={{ rotate: i % 2 ? -360 : 360 }} transition={{ duration: 40 + i * 12, repeat: Infinity, ease: "linear" }}>
+            animate={{ rotate: i % 2 ? -360 : 360 }} transition={{ duration: 64 + i * 18, repeat: Infinity, ease: "linear" }}>
             <span className="absolute -top-1.5 left-1/2 h-3 w-3 rounded-full bg-primary/70" />
           </motion.span>
         ))}
@@ -23,7 +23,7 @@ export function PageHero({ eyebrow, title, text, accent = [], index, children }:
         <span className="absolute left-1/2 top-1/2 grid h-24 w-24 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[1.75rem] glass shadow-soft"><BAMark className="h-12 w-12" /></span>
       </motion.div>
       <div className="relative mx-auto max-w-[88rem] px-5 pb-20 pt-16 md:pb-28 md:pt-24">
-        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+        <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-3 rounded-full glass px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
           {index && <span className="text-muted-foreground">{index}</span>}
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />{eyebrow}
@@ -32,15 +32,15 @@ export function PageHero({ eyebrow, title, text, accent = [], index, children }:
           {words.map((w, i) => (
             <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.1em] align-bottom">
               <motion.span className={`inline-block ${accent.includes(w) ? "text-sky-gradient" : ""}`}
-                initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.9, delay: 0.15 + i * 0.06, ease: [0.2, 0.7, 0.2, 1] }}>
+                initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1.2, delay: 0.2 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}>
                 {w}&nbsp;
               </motion.span>
             </span>
           ))}
         </h1>
-        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.5 }}
+        <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.15, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 max-w-2xl text-lg text-muted-foreground md:text-xl">{text}</motion.p>
-        {children && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="mt-10">{children}</motion.div>}
+        {children && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.15, delay: 0.75, ease: [0.22, 1, 0.36, 1] }} className="mt-10">{children}</motion.div>}
       </div>
     </section>
   );

@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/site";
 import { Eyebrow, Title } from "./kit";
 
-const draw = (d = 0) => ({ initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration: 1, delay: d } });
-const pop = (d = 0) => ({ initial: { scale: 0, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { duration: 0.5, delay: d } });
+const draw = (d = 0) => ({ initial: { pathLength: 0, opacity: 0 }, animate: { pathLength: 1, opacity: 1 }, transition: { duration: 1.5, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+const pop = (d = 0) => ({ initial: { scale: 0, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
 const S = "var(--primary)", G = "var(--primary-glow)";
 
 const diagrams = [
@@ -51,10 +51,10 @@ export function Capabilities() {
                   <button onClick={() => setActive(i)} onFocus={() => setActive(i)} aria-expanded={on}
                     className="grid w-full grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-4 py-6 text-left">
                     <span className={`font-display text-lg ${on ? "text-primary" : "text-muted-foreground"}`}>{s.n}</span>
-                    <span className={`font-display text-3xl font-semibold transition-all duration-500 md:text-5xl ${on ? "translate-x-2 text-primary" : ""}`}>{s.title}</span>
-                    <motion.span animate={{ rotate: on ? 45 : 0 }} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}><ArrowUpRight className="h-4 w-4" /></motion.span>
+                    <span className={`font-display text-3xl font-semibold transition-all duration-700 md:text-5xl ${on ? "translate-x-2 text-primary" : ""}`}>{s.title}</span>
+                    <motion.span animate={{ rotate: on ? 45 : 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}><ArrowUpRight className="h-4 w-4" /></motion.span>
                   </button>
-                  <motion.div initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} className="overflow-hidden">
+                  <motion.div initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
                     <div className="flex flex-wrap items-center justify-between gap-4 pb-7 pl-[4.5rem]">
                       <p className="max-w-lg text-lg text-muted-foreground">{s.text}</p>
                       <Link to="/services" className="inline-flex items-center gap-2 font-semibold text-primary">Explore <ArrowUpRight className="h-4 w-4" /></Link>

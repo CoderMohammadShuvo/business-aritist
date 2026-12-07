@@ -9,8 +9,8 @@ export function ConsultationCTA() {
   const [choice, setChoice] = useState<string | null>(null);
   return (
     <section className="relative flex min-h-screen items-center overflow-hidden bg-navy-gradient py-28 text-navy-foreground">
-      <motion.div aria-hidden="true" className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-primary/30 blur-3xl" animate={{ x: [0, 80, 0], y: [0, -40, 0] }} transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }} />
-      <motion.div aria-hidden="true" className="absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-primary-glow/20 blur-3xl" animate={{ x: [0, -60, 0] }} transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div aria-hidden="true" className="absolute -left-40 top-1/4 h-[520px] w-[520px] rounded-full bg-primary/30 blur-3xl" animate={{ x: [0, 80, 0], y: [0, -40, 0] }} transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div aria-hidden="true" className="absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-primary-glow/20 blur-3xl" animate={{ x: [0, -60, 0] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} />
       <div className="relative mx-auto w-full max-w-[88rem] px-5">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary-glow">Start a conversation</p>
         <h2 className="mt-6 max-w-5xl text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.92] tracking-[-0.04em]">

@@ -43,7 +43,7 @@ export function Products() {
                     <ul className="mt-6 grid gap-2 sm:grid-cols-2">{p.features.map((f) => <li key={f} className="flex items-center gap-2 text-sm"><Check className={`h-4 w-4 ${l.text}`} />{f}</li>)}</ul>
                     <Link to="/products" className={`mt-8 inline-flex items-center gap-2 font-semibold ${l.text}`}>Explore {p.name} <ArrowUpRight className="h-4 w-4" /></Link>
                   </div>
-                  <motion.div initial={{ opacity: 0, y: 40, rotate: 2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8 }} className="relative">
+                  <motion.div initial={{ opacity: 0, y: 32, rotate: 2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }} className="relative">
                     <div aria-hidden="true" className={`absolute -inset-10 rounded-full blur-3xl ${l.glow}`} />
                     <div className="relative rounded-[1.75rem] border border-border bg-muted p-3 shadow-soft"><Mock /></div>
                   </motion.div>

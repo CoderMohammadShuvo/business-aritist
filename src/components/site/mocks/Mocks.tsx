@@ -15,7 +15,7 @@ export function Window({ title, children, dark = false, className = "" }: { titl
   );
 }
 
-const rise = (i: number) => ({ initial: { opacity: 0, y: 10 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: 0.15 + i * 0.08, duration: 0.5 } });
+const rise = (i: number) => ({ initial: { opacity: 0, y: 10 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { delay: 0.2 + i * 0.12, duration: 0.85, ease: [0.22, 1, 0.36, 1] as const } });
 
 export function DesignMock() {
   return (
@@ -34,7 +34,7 @@ export function DesignMock() {
               {[0, 1, 2].map((k) => <div key={k} className="h-7 rounded bg-secondary" />)}
               {["-left-1 -top-1", "-right-1 -top-1", "-left-1 -bottom-1", "-right-1 -bottom-1"].map((c) => <span key={c} className={`absolute h-2 w-2 border border-primary bg-card ${c}`} />)}
             </div>
-            <svg viewBox="0 0 100 40" className="h-14 w-full rounded bg-secondary/60"><motion.path d="M0 32 L18 26 L34 29 L52 15 L70 19 L100 6" fill="none" stroke="var(--primary)" strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.4 }} /></svg>
+            <svg viewBox="0 0 100 40" className="h-14 w-full rounded bg-secondary/60"><motion.path d="M0 32 L18 26 L34 29 L52 15 L70 19 L100 6" fill="none" stroke="var(--primary)" strokeWidth="2" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }} /></svg>
             <div className="space-y-1">{[0, 1, 2].map((k) => <div key={k} className="h-2 rounded bg-secondary" />)}</div>
           </div>
           <motion.div {...rise(5)} className="absolute bottom-3 right-4 rounded-full bg-primary px-2 py-0.5 text-[10px] text-primary-foreground">Component · KPI card</motion.div>
@@ -43,7 +43,7 @@ export function DesignMock() {
           <p className="text-navy-foreground/50">Fill</p>
           <div className="grid grid-cols-3 gap-1.5">{["bg-primary", "bg-primary-glow", "bg-navy", "bg-secondary", "bg-rmg", "bg-funnel"].map((c) => <span key={c} className={`h-5 rounded ${c} ring-1 ring-navy-foreground/20`} />)}</div>
           <p className="text-navy-foreground/50">Type</p>
-          <p className="font-display text-sm">Space Grotesk</p>
+          <p className="font-display text-sm">Syne</p>
           <p className="text-navy-foreground/50">Radius · 16</p>
         </div>
       </div>
@@ -113,13 +113,13 @@ export function DashboardMock({ dark = true }: { dark?: boolean }) {
           {["Orders", "Production", "Cash flow"].map((k, i) => (
             <motion.div key={k} {...rise(i)} className={`rounded-xl p-3 ${dark ? "bg-navy-foreground/[0.06]" : "bg-secondary"}`}>
               <p className={`text-[10px] uppercase tracking-wider ${dark ? "text-navy-foreground/55" : "text-muted-foreground"}`}>{k}</p>
-              <svg viewBox="0 0 60 18" className="mt-2 h-5 w-full"><motion.path d={["M0 14 L12 10 L24 12 L36 6 L48 8 L60 3", "M0 12 L12 13 L24 8 L36 9 L48 4 L60 5", "M0 15 L12 11 L24 9 L36 10 L48 6 L60 4"][i] ?? ""} fill="none" stroke={["var(--primary-glow)", "var(--rmg)", "var(--funnel)"][i] ?? "var(--primary)"} strokeWidth="1.8" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3 + i * 0.15 }} /></svg>
+              <svg viewBox="0 0 60 18" className="mt-2 h-5 w-full"><motion.path d={["M0 14 L12 10 L24 12 L36 6 L48 8 L60 3", "M0 12 L12 13 L24 8 L36 9 L48 4 L60 5", "M0 15 L12 11 L24 9 L36 10 L48 6 L60 4"][i] ?? ""} fill="none" stroke={["var(--primary-glow)", "var(--rmg)", "var(--funnel)"][i] ?? "var(--primary)"} strokeWidth="1.8" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, delay: 0.35 + i * 0.2, ease: [0.22, 1, 0.36, 1] }} /></svg>
             </motion.div>
           ))}
         </div>
         <div className={`flex h-28 items-end gap-2 rounded-xl p-3 ${dark ? "bg-navy-foreground/[0.04]" : "bg-secondary/60"}`}>
           {bars.map((h, i) => (
-            <motion.div key={i} className="flex-1 rounded-t-md bg-sky-gradient" initial={{ height: 0 }} whileInView={{ height: `${h}%` }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 + i * 0.06 }} />
+            <motion.div key={i} className="flex-1 rounded-t-md bg-sky-gradient" initial={{ height: 0 }} whileInView={{ height: `${h}%` }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.25 + i * 0.08, ease: [0.22, 1, 0.36, 1] }} />
           ))}
         </div>
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 text-[11px]">
@@ -161,7 +161,7 @@ export function RMGMock() {
         {lines.map(([l, v], i) => (
           <div key={l} className="grid grid-cols-[52px_1fr] items-center gap-3">
             <span className="text-muted-foreground">{l}</span>
-            <div className="h-3 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-rmg" initial={{ width: 0 }} whileInView={{ width: `${v}%` }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.2 + i * 0.1 }} /></div>
+            <div className="h-3 overflow-hidden rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-rmg" initial={{ width: 0 }} whileInView={{ width: `${v}%` }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.25 + i * 0.14, ease: [0.22, 1, 0.36, 1] }} /></div>
           </div>
         ))}
         <p className="text-muted-foreground">Sample interface — illustrative data</p>
@@ -177,7 +177,7 @@ export function LearnMock() {
         <motion.div {...rise(0)} className="ml-auto w-fit rounded-2xl rounded-br-sm bg-learn px-3 py-2 text-card">Can you explain photosynthesis simply?</motion.div>
         <motion.div {...rise(1)} className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-secondary px-3 py-2">Plants use sunlight to turn water and air into food. Want a 3-question quiz?</motion.div>
         <div className="flex gap-2">{["Yes, quiz me", "Show a diagram"].map((c) => <span key={c} className="rounded-full border border-learn/40 px-2.5 py-1 text-learn">{c}</span>)}</div>
-        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">Learning path<div className="h-1.5 flex-1 rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-learn" initial={{ width: 0 }} whileInView={{ width: "45%" }} viewport={{ once: true }} transition={{ duration: 1 }} /></div></div>
+        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">Learning path<div className="h-1.5 flex-1 rounded-full bg-secondary"><motion.div className="h-full rounded-full bg-learn" initial={{ width: 0 }} whileInView={{ width: "45%" }} viewport={{ once: true }} transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }} /></div></div>
       </div>
     </Window>
   );

@@ -16,7 +16,7 @@ export function Industries() {
           {industries.map((ind, i) => {
             const on = i === active;
             return (
-              <motion.div key={ind.id} onMouseEnter={() => setActive(i)} initial={false} animate={{ flexGrow: on ? 5 : 1 }} transition={{ duration: 0.6, ease: [0.6, 0, 0.2, 1] }}
+              <motion.div key={ind.id} onMouseEnter={() => setActive(i)} initial={false} animate={{ flexGrow: on ? 5 : 1 }} transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative min-w-0 basis-0 overflow-hidden rounded-[1.75rem] transition-colors ${on ? "bg-primary" : "glass-dark"}`}>
                 {!on && (
                   <button onClick={() => setActive(i)} onFocus={() => setActive(i)} aria-expanded={false}
@@ -26,7 +26,7 @@ export function Industries() {
                   </button>
                 )}
                 {on && (
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.5 }}
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                     className="flex h-full flex-col justify-between gap-8 p-7 text-primary-foreground md:p-10" aria-live="polite">
                     <div className="flex items-start justify-between gap-4">
                       <span className="font-display text-7xl font-bold leading-none opacity-90 md:text-9xl">0{i + 1}</span>

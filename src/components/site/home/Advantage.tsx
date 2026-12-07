@@ -22,15 +22,15 @@ export function Advantage() {
   return (
     <section ref={ref} className={`relative bg-navy-gradient text-navy-foreground ${cine ? "h-[420vh]" : ""}`} aria-label="Our technology advantage">
       <div className={cine ? "sticky top-0 flex h-screen flex-col overflow-hidden" : "py-24"}>
-        <div className="mx-auto w-full max-w-[88rem] px-5 pt-20 lg:pt-24">
+        <div className="mx-auto w-full max-w-[88rem] px-5 pt-16 lg:pt-20">
           <Eyebrow dark>Our technology advantage</Eyebrow>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-3xl text-4xl font-semibold leading-[1] md:text-6xl">From design to engineering to intelligence. <span className="text-sky-gradient">Under one roof.</span></h2>
-            <div className="flex flex-wrap gap-3 font-display text-lg font-semibold">
-              {advantage.map((a, i) => cine ? <Step key={a.key} p={p} i={i} label={a.key} /> : <span key={a.key}>{a.key}{i < advantage.length - 1 && <span className="ml-3 text-primary-glow">→</span>}</span>)}
-            </div>
+          <h2 className="mt-4 w-full text-4xl font-semibold leading-[1.02] md:text-5xl lg:text-6xl">
+            From design to engineering to intelligence. <span className="text-sky-gradient">Under one roof.</span>
+          </h2>
+          <div className="mt-5 flex flex-wrap gap-3 font-display text-base font-semibold md:text-lg">
+            {advantage.map((a, i) => cine ? <Step key={a.key} p={p} i={i} label={a.key} /> : <span key={a.key}>{a.key}{i < advantage.length - 1 && <span className="ml-3 text-primary-glow">→</span>}</span>)}
           </div>
-          {cine && <div className="mt-6 h-px w-full bg-navy-foreground/15"><motion.div style={{ scaleX: bar }} className="h-px origin-left bg-primary-glow" /></div>}
+          {cine && <div className="mt-5 h-px w-full bg-navy-foreground/15"><motion.div style={{ scaleX: bar }} className="h-px origin-left bg-primary-glow" /></div>}
         </div>
         <motion.div style={cine ? { x } : {}} className={cine ? "flex w-[400%] flex-1 items-center" : "mx-auto mt-14 grid max-w-[88rem] gap-20 px-5"}>
           {advantage.map((a) => {

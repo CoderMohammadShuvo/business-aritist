@@ -6,7 +6,7 @@ export function Marquee({ items, dark = false }: { items: string[]; dark?: boole
   const row = [...items, ...items];
   return (
     <div className={`overflow-hidden border-y py-6 ${dark ? "border-navy-foreground/10 bg-navy text-navy-foreground" : "border-border bg-card"}`} aria-hidden="true">
-      <motion.div className="flex w-max gap-12 whitespace-nowrap font-display text-3xl font-semibold md:text-5xl" animate={{ x: ["0%", "-50%"] }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }}>
+      <motion.div className="flex w-max gap-12 whitespace-nowrap font-display text-3xl font-semibold md:text-5xl" animate={{ x: ["0%", "-50%"] }} transition={{ duration: 60, repeat: Infinity, ease: "linear" }}>
         {row.map((t, i) => <span key={i} className="flex items-center gap-12">{t}<span className="h-3 w-3 rounded-full bg-primary" /></span>)}
       </motion.div>
     </div>
@@ -38,7 +38,7 @@ export function Filters({ options, value, onChange, label }: { options: string[]
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {options.map((x) => (
         <button key={x} aria-pressed={value === x} onClick={() => onChange(x)} className="relative rounded-full border border-border px-5 py-2.5 text-sm font-semibold">
-          {value === x && <motion.span layoutId={`pill-${label}`} className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+          {value === x && <motion.span layoutId={`pill-${label}`} className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", stiffness: 220, damping: 28 }} />}
           <span className={`relative ${value === x ? "text-primary-foreground" : ""}`}>{x}</span>
         </button>
       ))}

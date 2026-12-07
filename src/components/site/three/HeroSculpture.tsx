@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 // three.js needs literal colours; these match the brand palette tokens in styles.css.
-const SKY = "#168FE5", ICE = "#D9F0FF", GLOW = "#7CC8FF", OCEAN = "#12304A";
+const SKY = "#C9432B", ICE = "#D9F0FF", GLOW = "#38A6FF", OCEAN = "#241310";
 
 function fibonacciSphere(n: number, r: number) {
   const pts: THREE.Vector3[] = [];
@@ -39,13 +39,13 @@ function Sculpture({ still }: { still: boolean }) {
     if (still) return;
     const g = group.current;
     if (g) {
-      g.rotation.y += dt * 0.18;
-      g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, state.pointer.y * 0.35, 0.05);
-      g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, -state.pointer.x * 0.25, 0.05);
+      g.rotation.y += dt * 0.1;
+      g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, state.pointer.y * 0.35, 0.025);
+      g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, -state.pointer.x * 0.25, 0.025);
     }
-    if (ringA.current) ringA.current.rotation.z += dt * 0.35;
-    if (ringB.current) ringB.current.rotation.x += dt * 0.25;
-    if (core.current) { const s = 1 + Math.sin(state.clock.elapsedTime * 1.6) * 0.04; core.current.scale.setScalar(s); }
+    if (ringA.current) ringA.current.rotation.z += dt * 0.18;
+    if (ringB.current) ringB.current.rotation.x += dt * 0.13;
+    if (core.current) { const s = 1 + Math.sin(state.clock.elapsedTime * 0.9) * 0.035; core.current.scale.setScalar(s); }
   });
 
   return (
