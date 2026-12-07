@@ -62,6 +62,11 @@
   --color-primary-glow: var(--primary-glow);
   --color-ocean: var(--ocean);
   --color-ocean-foreground: var(--ocean-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-funnel: var(--funnel);
+  --color-rmg: var(--rmg);
+  --color-learn: var(--learn);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -96,6 +101,13 @@
   --accent-foreground: oklch(0.29 0.05 245);
   --ocean: oklch(0.29 0.05 245);
   --ocean-foreground: oklch(0.97 0.01 235);
+  --navy: oklch(0.2 0.045 250);
+  --navy-foreground: oklch(0.97 0.01 235);
+  --funnel: oklch(0.74 0.15 55);
+  --rmg: oklch(0.7 0.12 180);
+  --learn: oklch(0.64 0.17 290);
+  --glass: color-mix(in oklab, var(--card) 60%, transparent);
+  --gradient-navy: radial-gradient(ellipse at 15% 0%, color-mix(in oklab, var(--primary) 38%, transparent), transparent 55%), radial-gradient(ellipse at 95% 100%, color-mix(in oklab, var(--primary-glow) 22%, transparent), transparent 50%), var(--navy);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.91 0.025 235);
@@ -169,6 +181,10 @@
 @utility bg-sky-gradient { background-image: var(--gradient-sky); }
 @utility bg-atmos { background-image: var(--gradient-atmos); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility bg-navy-gradient { background: var(--gradient-navy); }
+@utility glass { background: var(--glass); backdrop-filter: blur(16px) saturate(140%); border: 1px solid color-mix(in oklab, var(--card) 80%, transparent); }
+@utility glass-dark { background: color-mix(in oklab, var(--navy-foreground) 6%, transparent); backdrop-filter: blur(14px); border: 1px solid color-mix(in oklab, var(--navy-foreground) 12%, transparent); }
+@utility text-outline { -webkit-text-stroke: 1.5px var(--primary); color: transparent; }
 @utility text-sky-gradient { background-image: var(--gradient-sky); background-clip: text; color: transparent; }
 
 @layer base {
@@ -186,4 +202,8 @@
   html { scroll-behavior: auto; }
   .animate-float { animation: none; }
   .reveal { opacity: 1; } .reveal.in { animation: none; }
+}
+
+@media (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role="tab"], .has-cursor label { cursor: none; }
 }

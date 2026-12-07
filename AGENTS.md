@@ -32,4 +32,7 @@ use the editor.
 ## Project rules
 - Site content lives in src/data/site.ts; sections in src/components/site/. Why: one place to edit copy until a CMS is added.
 - Visitor journey choice is kept in sessionStorage via JourneyProvider. Why: personalization without accounts.
-- Animation uses framer-motion inside MotionConfig reducedMotion="user" in __root. Why: one motion system that respects reduced-motion.
+- Animation uses framer-motion inside MotionConfig reducedMotion="user" in __root; scroll-pinned effects (horizontal scroll, road with car) run only via useCinematic() (desktop + motion allowed) and fall back to stacked layouts. Why: one motion system that respects reduced-motion and phones.
+- Homepage sections live one per file in src/components/site/home/; shared section pieces used by other pages stay in Home.tsx. Why: the redesign is large and other routes reuse Method/Experience/FinalCTA.
+- 3D is limited to the hero sculpture (three + @react-three/fiber), lazy-loaded behind ClientOnly and skipped on phones. Why: keep first load fast and SSR-safe.
+- Software screens on the site are code-drawn mocks in src/components/site/mocks/ with no real client data or metrics. Why: honesty rule — never invent achievements.

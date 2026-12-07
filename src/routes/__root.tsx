@@ -16,6 +16,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { JourneyProvider } from "@/components/site/journey";
 import { ScrollProgress } from "@/components/site/Motion";
+import { Cursor } from "@/components/site/Cursor";
 import { MotionConfig } from "framer-motion";
 
 function NotFoundComponent() {
@@ -135,6 +136,7 @@ function RootComponent() {
       <MotionConfig reducedMotion="user">
       <JourneyProvider>
         <ScrollProgress />
+        <Cursor />
         <Header />
         <main><Outlet /></main>
         <Footer />

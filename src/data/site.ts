@@ -78,3 +78,37 @@ export const insights = [
   { cat: "Industry Insights", title: "The future of intelligent manufacturing", mins: 6 },
   { cat: "Digital Growth", title: "Building a connected digital sales system", mins: 5 },
 ];
+
+// ---------- Homepage redesign ----------
+export const heroCapabilities = ["Strategy", "UX & Brand", "SaaS", "ERP & CRM", "AI Agents", "Automation", "Cloud", "Data & BI", "Growth"];
+
+export const advantage = [
+  { n: "01", key: "Design", title: "Design that thinks in systems.", text: "Brand, UX and product design built around how your business actually runs — not just how it looks.", mock: "design" },
+  { n: "02", key: "Engineering", title: "Engineering that scales.", text: "SaaS, web, mobile, ERP and enterprise platforms built on clean, cloud-ready architecture.", mock: "code" },
+  { n: "03", key: "Intelligence", title: "Intelligence built in.", text: "AI agents, automated workflows and integrations that take repetitive work off your team.", mock: "ai" },
+  { n: "04", key: "Transformation", title: "One connected business.", text: "Everything joined into a single system with live insight, so decisions move as fast as you do.", mock: "dashboard" },
+] as const;
+
+export const roadStops = [
+  { title: "Strategy", text: "We understand your business, find the real bottlenecks and agree a roadmap." },
+  { title: "Design", text: "Experiences, workflows and architecture designed around your people." },
+  { title: "Engineering", text: "Working software shipped in short, visible sprints." },
+  { title: "AI & Automation", text: "Repetitive work handed to intelligent workflows and agents." },
+  { title: "Deployment", text: "Rolled out into real operations with training and data migration." },
+  { title: "Growth", text: "Monitored, improved and scaled as your business grows." },
+];
+
+export const ventures = [
+  { title: "Digital Ventures", text: "Owned products and platforms", detail: "Magic Funnel · RMG Go · Porashona" },
+  { title: "Technology & Delivery", text: "Engineering and implementation", detail: "Software · AI · ERP · Cloud" },
+  { title: "Strategic Ventures", text: "Future businesses and partnerships", detail: "New industries · New opportunities" },
+  { title: "Innovation", text: "Research and emerging solutions", detail: "AI · Business intelligence · R&D" },
+];
+
+export const experienceTypes = [
+  { title: "Business Artist Projects", text: "Work contracted and delivered by Business Artist." },
+  { title: "Founder & Leadership Experience", text: "Work completed through our founders' previous roles and ventures." },
+  { title: "Product Portfolio", text: "Products owned, operated or developed by our product ventures." },
+];
+
+export const buildOptions = ["A SaaS product", "An ERP or business system", "AI & automation", "A digital campus", "A growth system", "Something else"];

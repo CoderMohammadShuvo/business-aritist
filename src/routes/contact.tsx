@@ -7,6 +7,7 @@ import { useJourney } from "@/components/site/journey";
 import { journeys } from "@/data/site";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (s: Record<string, unknown>): { interest?: string } => (typeof s["interest"] === "string" ? { interest: s["interest"] } : {}),
   head: () => meta("Contact — Business Artist", "Every transformation begins with a conversation. Tell us about your business."),
   component: ContactPage,
 });
@@ -16,6 +17,7 @@ const field = "w-full rounded-xl border border-input bg-card px-4 py-3 outline-h
 function ContactPage() {
   const [sent, setSent] = useState(false);
   const { journey } = useJourney();
+  const { interest } = Route.useSearch();
   const j = journeys.find((x) => x.id === journey);
   const submit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
   return (
@@ -37,7 +39,7 @@ function ContactPage() {
             <label className="grid gap-2 text-sm font-medium">Country<input name="country" className={field} autoComplete="country-name" /></label>
             <label className="grid gap-2 text-sm font-medium">Industry<select name="industry" className={field} defaultValue=""><option value="">Select…</option>{industries.map((i) => <option key={i.id}>{i.title}</option>)}</select></label>
             <label className="grid gap-2 text-sm font-medium">Required service<select name="service" className={field} defaultValue=""><option value="">Select…</option>{services.map((s) => <option key={s.n}>{s.title}</option>)}</select></label>
-            <label className="grid gap-2 text-sm font-medium">Business objective<input name="objective" className={field} /></label>
+            <label className="grid gap-2 text-sm font-medium">Business objective<input name="objective" className={field} defaultValue={interest ?? ""} /></label>
             <label className="grid gap-2 text-sm font-medium">Estimated budget<select name="budget" className={field} defaultValue=""><option value="">Prefer not to say</option><option>Under $10k</option><option>$10k – $50k</option><option>$50k – $150k</option><option>$150k+</option></select></label>
             <label className="grid gap-2 text-sm font-medium md:col-span-2">Project description<textarea name="description" rows={5} className={field} /></label>
             <fieldset className="md:col-span-2"><legend className="text-sm font-medium">Preferred contact method</legend>
