@@ -6,7 +6,7 @@ import { Eyebrow, Tilt, Title } from "./kit";
 
 const spans = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-6", "lg:col-span-6"];
 
-function Art({ i, dark }: { i: number; dark: boolean }) {
+export function Art({ i, dark }: { i: number; dark: boolean }) {
   const stroke = dark ? "var(--primary-glow)" : "var(--primary)";
   return (
     <svg viewBox="0 0 300 120" className="h-32 w-full" aria-hidden="true">
